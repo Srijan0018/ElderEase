@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build output
+dist/
+build/
+out/
+*.tsbuildinfo
+Extension/dist/
+Extension/release/
+
+# Python
+.venv/
+venv/
+ee-venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Local data (SQLite database, uploaded documents, generated PDFs)
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+*.pem
+service-account*.json
+google-credentials*.json
+
+# Logs / temp
+*.log
+npm-debug.log*
+tmp/
+.tmp/
+*.zip
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Playwright / test artifacts
+playwright-report/
+test-results/

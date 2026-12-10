@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend tests (Python 3.11)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            Backend/requirements*.txt
+            OCR_Mapping/requirements*.txt
+            Voice/requirements*.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+          pip install -r ../OCR_Mapping/requirements.txt -r ../Voice/requirements.txt
+      - name: Compile check
+        run: |
+          python -m compileall -q app
+          python -m compileall -q ../OCR_Mapping/app ../Voice/app
+      - name: Run tests
+        env:
+          ENVIRONMENT: test
+          DEMO_MODE: "on"
+          SPEECH_PROVIDER: demo
+          OCR_PROVIDER: demo
+          TTS_PROVIDER: browser
+          AUTH_MODE: local
+          DATA_BACKEND: sqlite
+          AUTH_JWT_SECRET: ci-only-secret-not-for-production
+        run: python -m pytest -q
+
+  frontend:
+    name: Web + extension build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck web
+        run: npm run typecheck -w @elderease/web
+      - name: Typecheck extension
+        run: npm run typecheck -w @elderease/extension
+      - name: Build web
+        run: npm run build -w @elderease/web
+      - name: Build demo site
+        run: npm run build -w @elderease/demo-site
+      - name: Build extension
+        run: npm run build -w @elderease/extension
+      - name: Verify extension bundle
+        run: |
+          test -f Extension/dist/manifest.json
+          test -f Extension/dist/content.js
+          test -f Extension/dist/background.js

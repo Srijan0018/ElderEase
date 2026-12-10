@@ -1,0 +1,21 @@
+{
+  "name": "elderease-ai",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ElderEase AI — voice-first digital assistance for senior citizens (web app, Chrome extension, backend, demo site).",
+  "workspaces": ["apps/web", "apps/extension", "apps/demo-site"],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "npm run dev -w @elderease/web",
+    "dev:demo": "npm run dev -w @elderease/demo-site",
+    "build": "npm run build --workspaces --if-present",
+    "build:web": "npm run build -w @elderease/web",
+    "build:demo": "npm run build -w @elderease/demo-site",
+    "build:extension": "npm run build -w @elderease/extension",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "package:extension": "npm run package -w @elderease/extension"
+  },
+  "engines": {
+    "node": ">=20" 
+  }
+}

@@ -1,0 +1,16 @@
+node_modules
+**/node_modules
+.git
+.venv
+data
+**/__pycache__
+**/*.pyc
+apps/web/dist
+apps/demo-site/dist
+apps/extension/dist
+apps/extension/release
+docs
+*.log
+.env
+.env.*
+!.env.example

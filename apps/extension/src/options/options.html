@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ElderEase AI — Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header class="page-head">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" width="40" height="40" />
+        <div>
+          <h1>ElderEase AI</h1>
+          <p>Voice-first help for forms in Kannada, English and Hindi</p>
+        </div>
+      </div>
+      <p class="save-note" id="save-note" role="status" aria-live="polite"></p>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="server-title">
+        <h2 id="server-title">1. Connect to the ElderEase server</h2>
+        <p class="help">
+          The extension sends your request, field labels and approved values to your own ElderEase
+          backend. API keys stay on the server and are never stored in the extension.
+        </p>
+        <div class="grid">
+          <div class="field">
+            <label for="backend-url">Backend address</label>
+            <input id="backend-url" type="url" placeholder="http://localhost:8000" spellcheck="false" />
+          </div>
+          <div class="field">
+            <label for="web-url">ElderEase website address</label>
+            <input id="web-url" type="url" placeholder="http://localhost:5173" spellcheck="false" />
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary" id="test-connection" type="button">Test connection</button>
+          <span class="help" id="connection-result">Not tested yet.</span>
+        </div>
+        <dl class="providers" id="providers" hidden></dl>
+      </section>
+
+      <section class="card" aria-labelledby="account-title">
+        <h2 id="account-title">2. Sign in</h2>
+        <div id="account-signed-out">
+          <p class="help">
+            Sign in with the account you created on the ElderEase website, or use the demo account with
+            fictional sample information.
+          </p>
+          <form id="login-form" class="grid" novalidate>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" autocomplete="username" required />
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" type="password" autocomplete="current-password" required />
+            </div>
+            <div class="actions">
+              <button class="primary" type="submit">Sign in</button>
+              <button class="secondary" id="demo-signin" type="button">Use demo account</button>
+            </div>
+          </form>
+        </div>
+        <div id="account-signed-in" hidden>
+          <p class="signed-in">
+            Signed in as <strong id="user-name"></strong>
+            <span id="user-email"></span>
+            <span class="pill" id="demo-pill" hidden>Demo account</span>
+          </p>
+          <div class="actions">
+            <button class="secondary" id="open-web" type="button">Open my information</button>
+            <button class="secondary" id="sign-out" type="button">Sign out</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="permissions-title">
+        <h2 id="permissions-title">3. Which websites may ElderEase help on?</h2>
+        <p class="help">
+          ElderEase never runs on a website until you allow it. Choose the smallest access you need; you
+          can remove access at any time.
+        </p>
+
+        <fieldset class="choice">
+          <legend>Access level</legend>
+          <label class="choice__option">
+            <input type="radio" name="permission-mode" value="selected" id="mode-selected" />
+            <span>
+              <strong>Only websites I choose (recommended)</strong>
+              <span class="help">ElderEase appears only on the sites you add below.</span>
+            </span>
+          </label>
+          <label class="choice__option">
+            <input type="radio" name="permission-mode" value="broad" id="mode-broad" />
+            <span>
+              <strong>All websites (http and https)</strong>
+              <span class="help">
+                The floating assistant can appear on any normal website. Chrome shows this as
+                “Read and change all your data on all websites”. ElderEase still only reads visible form
+                fields after you tap the microphone, and it never submits a form.
+              </span>
+            </span>
+          </label>
+        </fieldset>
+
+        <div class="actions">
+          <button class="primary" id="allow-site" type="button">Allow the current website</button>
+          <button class="secondary" id="allow-all" type="button">Allow all websites</button>
+          <button class="secondary" id="remove-all" type="button">Remove all website access</button>
+        </div>
+        <p class="help" id="permission-result" role="status" aria-live="polite"></p>
+
+        <h3>Allowed websites</h3>
+        <ul class="origin-list" id="origin-list">
+          <li class="help">No websites allowed yet.</li>
+        </ul>
+        <p class="help">
+          Chrome internal pages (<code>chrome://</code>, the Web Store, PDF viewer and other protected
+          pages) can never be inspected by extensions.
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="voice-title">
+        <h2 id="voice-title">4. Language and voice</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="language">Preferred language</label>
+            <select id="language">
+              <option value="kn">ಕನ್ನಡ (Kannada)</option>
+              <option value="en">English</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="auto">Detect language automatically</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rate">Speaking speed: <output id="rate-value">0.95</output>×</label>
+            <input id="rate" type="range" min="0.5" max="1.5" step="0.05" />
+            <p class="help">Slow speech is easier to follow. 1× is normal speed.</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="secondary" id="test-voice" type="button">Test the voice</button>
+          <span class="help" id="voice-result"></span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="accessibility-title">
+        <h2 id="accessibility-title">5. Accessibility</h2>
+        <div class="field">
+          <label for="font-scale">Text size in the assistant</label>
+          <select id="font-scale">
+            <option value="normal">Normal</option>
+            <option value="large">Large</option>
+            <option value="xlarge">Extra large</option>
+          </select>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="high-contrast" />
+          <span>High contrast</span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="auto-show" />
+          <span>Show the floating ElderEase button automatically on allowed sites</span>
+        </label>
+      </section>
+
+      <section class="card" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Privacy and limits</h2>
+        <ul class="bullets">
+          <li>The microphone opens only when you press the button; press it again to stop (or it stops after 30 seconds).</li>
+          <li>Field metadata, existing field values and your request may be sent to the backend; Groq receives the transcript, field labels and task proposals when configured.</li>
+          <li>ElderEase never submits, signs, pays or ticks a declaration for you.</li>
+          <li>Values you keep are stored in your ElderEase account, not in this extension.</li>
+          <li>The floating microphone requires a live speech provider; demo document scans can be simulated and are labelled.</li>
+          <li>No system can guarantee perfect speech or OCR accuracy. Please check the values.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

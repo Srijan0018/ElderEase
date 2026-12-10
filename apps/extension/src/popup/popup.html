@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ElderEase AI</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <img src="icons/icon48.png" alt="" width="34" height="34" />
+      <div>
+        <h1>ElderEase</h1>
+        <p>Voice help for forms</p>
+      </div>
+      <span class="pill" id="mode-pill" hidden>Demo</span>
+    </header>
+
+    <main>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <section id="signed-out" hidden>
+        <h2>Sign in</h2>
+        <p class="help">
+          Use your ElderEase account, or explore the demonstration with fictional sample information.
+        </p>
+        <form id="login-form" novalidate>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" required />
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+          <button class="primary" id="login" type="submit">Sign in</button>
+        </form>
+        <button class="secondary" id="demo" type="button">Try the demo account</button>
+        <p class="help">
+          No account yet? Create one on the ElderEase website:
+          <a id="web-link" href="#" target="_blank" rel="noopener">open website</a>.
+        </p>
+      </section>
+
+      <section id="signed-in" hidden>
+        <div class="account">
+          <strong id="user-name">Signed in</strong>
+          <span id="user-email"></span>
+          <button class="link" id="sign-out" type="button">Sign out</button>
+        </div>
+
+        <div class="site-card">
+          <div class="site-card__row">
+            <div>
+              <strong id="site-host">This page</strong>
+              <span id="site-state" class="help">Checking permission…</span>
+            </div>
+            <button class="secondary small" id="site-toggle" type="button">Allow</button>
+          </div>
+          <div class="site-card__actions">
+            <button class="secondary small" id="toggle-assistant" type="button">Show / hide assistant</button>
+            <button class="link" id="re-enable" type="button" hidden>Re-enable here</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="language">Language</label>
+          <select id="language">
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="auto">Detect automatically</option>
+          </select>
+        </div>
+
+        <details class="providers">
+          <summary>Service status</summary>
+          <dl id="provider-list"></dl>
+          <p class="help" id="provider-note"></p>
+        </details>
+      </section>
+
+      <nav class="footer-actions">
+        <button class="link" id="open-options" type="button">Settings &amp; permissions</button>
+        <a class="link" id="open-web" href="#" target="_blank" rel="noopener">My information</a>
+      </nav>
+    </main>
+  </body>
+  <script src="popup.js"></script>
+</html>

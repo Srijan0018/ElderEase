@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Senior Citizen Pension Application — Karnataka (Sample)</title>
+    <meta
+      name="description"
+      content="Sample government pension application used to demonstrate ElderEase AI. Fictional data only."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#application">Skip to the application form</a>
+
+    <div class="demo-ribbon" role="note">
+      <strong>Sample website</strong> — created for the ElderEase AI demonstration. This is not a real
+      government website; do not enter real personal information.
+    </div>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <div class="emblem" aria-hidden="true">ಕ</div>
+        <div>
+          <p class="site-header__kicker">Government of Karnataka · Department of Social Welfare (sample)</p>
+          <p class="site-header__title">Senior Citizen Pension Scheme</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="page" id="main">
+      <section class="intro" aria-labelledby="intro-title">
+        <p class="eyebrow">Online application · Form 12-A</p>
+        <h1 id="intro-title">Senior Citizen Pension Application</h1>
+        <p class="lead">
+          Use this form to apply for the monthly pension for citizens aged 60 and above. Fields marked
+          with <span class="req" aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are
+          required. You may ask the ElderEase assistant for help at any time; it will never submit this
+          form for you.
+        </p>
+        <div class="progress-card" aria-live="polite">
+          <div class="progress-card__text">
+            <strong id="progress-label">0 of 12 required details completed</strong>
+            <span>Your answers stay in this browser. Nothing is sent when you click Review.</span>
+          </div>
+          <div class="progress" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+            <span id="progress-fill"></span>
+          </div>
+        </div>
+      </section>
+
+      <form id="application" novalidate autocomplete="on">
+        <fieldset class="section">
+          <legend>1. Applicant details</legend>
+          <p class="section__help">
+            Please write names exactly as they appear on the applicant's Aadhaar card.
+          </p>
+
+          <div class="field">
+            <label for="fullName">Applicant full name <span class="req" aria-hidden="true">*</span></label>
+            <input
+              id="fullName"
+              name="fullName"
+              type="text"
+              autocomplete="name"
+              required
+              aria-describedby="fullName-help"
+              placeholder="For example, Manjula S. Rao"
+            />
+            <p class="help" id="fullName-help">As printed on your Aadhaar or ration card.</p>
+            <p class="error" data-error-for="fullName" hidden></p>
+          </div>
+
+          <div class="grid grid--2">
+            <div class="field">
+              <label for="dob">Date of birth <span class="req" aria-hidden="true">*</span></label>
+              <input
+                id="dob"
+                name="dob"
+                type="date"
+                required
+                autocomplete="bday"
+                aria-describedby="dob-help"
+              />
+              <p class="help" id="dob-help">Use day, month and year. The applicant must be 60 years or older.</p>
+              <p class="error" data-error-for="dob" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="gender">Gender <span class="req" aria-hidden="true">*</span></label>
+              <select id="gender" name="gender" required>
+                <option value="">Please choose</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+              </select>
+              <p class="error" data-error-for="gender" hidden></p>
+            </div>
+          </div>
+
+          <div class="grid grid--2">
+            <div class="field">
+              <label for="maritalStatus">Marital status <span class="req" aria-hidden="true">*</span></label>
+              <select id="maritalStatus" name="maritalStatus" required>
+                <option value="">Please choose</option>
+                <option value="Married">Married</option>
+                <option value="Unmarried">Unmarried</option>
+                <option value="Widowed">Widowed</option>
+                <option value="Divorced">Divorced</option>
+              </select>
+              <p class="error" data-error-for="maritalStatus" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="occupation">Occupation <span class="req" aria-hidden="true">*</span></label>
+              <input id="occupation" name="occupation" type="text" required placeholder="For example, Retired teacher" />
+              <p class="error" data-error-for="occupation" hidden></p>
+            </div>
+          </div>
+
+          <div class="grid grid--2">
+            <div class="field">
+              <label for="aadhaarLast4">Aadhaar number (last 4 digits) <span class="req" aria-hidden="true">*</span></label>
+              <input
+                id="aadhaarLast4"
+                name="aadhaarLast4"
+                type="text"
+                inputmode="numeric"
+                maxlength="4"
+                pattern="[0-9]{4}"
+                required
+                aria-describedby="aadhaar-help"
+              />
+              <p class="help" id="aadhaar-help">Enter only the last four digits. Never share your full Aadhaar number here.</p>
+              <p class="error" data-error-for="aadhaarLast4" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="rationCard">Ration card number</label>
+              <input id="rationCard" name="rationCard" type="text" aria-describedby="ration-help" />
+              <p class="help" id="ration-help">Printed on the first page of your ration card. Optional for this sample.</p>
+              <p class="error" data-error-for="rationCard" hidden></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="section">
+          <legend>2. Contact and address</legend>
+
+          <div class="grid grid--2">
+            <div class="field">
+              <label for="mobile">Mobile number <span class="req" aria-hidden="true">*</span></label>
+              <input
+                id="mobile"
+                name="mobile"
+                type="tel"
+                inputmode="numeric"
+                maxlength="10"
+                required
+                autocomplete="tel-national"
+                aria-describedby="mobile-help"
+                placeholder="10 digits"
+              />
+              <p class="help" id="mobile-help">The office will send status messages to this number.</p>
+              <p class="error" data-error-for="mobile" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" />
+              <p class="help">Optional. Ask a family member if you do not use email.</p>
+              <p class="error" data-error-for="email" hidden></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="address">Residential address <span class="req" aria-hidden="true">*</span></label>
+            <textarea
+              id="address"
+              name="address"
+              rows="3"
+              required
+              autocomplete="street-address"
+              aria-describedby="address-help"
+              placeholder="House number, street, area"
+            ></textarea>
+            <p class="help" id="address-help">Include house number, street, area and town.</p>
+            <p class="error" data-error-for="address" hidden></p>
+          </div>
+
+          <div class="grid grid--3">
+            <div class="field">
+              <label for="district">District <span class="req" aria-hidden="true">*</span></label>
+              <select id="district" name="district" required>
+                <option value="">Please choose</option>
+                <option value="Bengaluru Urban">Bengaluru Urban</option>
+                <option value="Mysuru">Mysuru</option>
+                <option value="Belagavi">Belagavi</option>
+                <option value="Kalaburagi">Kalaburagi</option>
+                <option value="Dakshina Kannada">Dakshina Kannada</option>
+                <option value="Tumakuru">Tumakuru</option>
+              </select>
+              <p class="error" data-error-for="district" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="state">State <span class="req" aria-hidden="true">*</span></label>
+              <select id="state" name="state" required>
+                <option value="">Please choose</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Telangana">Telangana</option>
+              </select>
+              <p class="error" data-error-for="state" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="pincode">PIN code <span class="req" aria-hidden="true">*</span></label>
+              <input
+                id="pincode"
+                name="pincode"
+                type="text"
+                inputmode="numeric"
+                maxlength="6"
+                pattern="[0-9]{6}"
+                required
+                autocomplete="postal-code"
+              />
+              <p class="error" data-error-for="pincode" hidden></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="section">
+          <legend>3. Income and bank details</legend>
+          <p class="section__help">
+            Pension is credited to the bank account linked to the applicant's Aadhaar.
+          </p>
+
+          <div class="grid grid--2">
+            <div class="field">
+              <label for="annualIncome">Annual income (in rupees) <span class="req" aria-hidden="true">*</span></label>
+              <input
+                id="annualIncome"
+                name="annualIncome"
+                type="number"
+                min="0"
+                step="1"
+                required
+                aria-describedby="income-help"
+                placeholder="For example, 180000"
+              />
+              <p class="help" id="income-help">Total income from all sources in one year. Do not include this pension.</p>
+              <p class="error" data-error-for="annualIncome" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="bankAccount">Bank account number <span class="req" aria-hidden="true">*</span></label>
+              <input id="bankAccount" name="bankAccount" type="text" inputmode="numeric" required aria-describedby="bank-help" />
+              <p class="help" id="bank-help">As printed in your bank passbook.</p>
+              <p class="error" data-error-for="bankAccount" hidden></p>
+            </div>
+          </div>
+
+          <div class="grid grid--2">
+            <div class="field">
+              <label for="ifsc">IFSC code <span class="req" aria-hidden="true">*</span></label>
+              <input
+                id="ifsc"
+                name="ifsc"
+                type="text"
+                required
+                maxlength="11"
+                pattern="[A-Za-z]{4}0[A-Za-z0-9]{6}"
+                aria-describedby="ifsc-help"
+                placeholder="For example, SBIN0001234"
+              />
+              <p class="help" id="ifsc-help">Eleven characters, printed on your cheque book.</p>
+              <p class="error" data-error-for="ifsc" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="spouseName">Spouse's name</label>
+              <input id="spouseName" name="spouseName" type="text" />
+              <p class="help">If married. Leave blank if not applicable.</p>
+              <p class="error" data-error-for="spouseName" hidden></p>
+            </div>
+          </div>
+
+          <div class="grid grid--2">
+            <div class="field">
+              <label for="dependants">Number of dependants</label>
+              <input id="dependants" name="dependants" type="number" min="0" max="20" />
+              <p class="help">People who depend on you financially. This question is not linked to ElderEase.</p>
+              <p class="error" data-error-for="dependants" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="purpose">Purpose of application</label>
+              <input id="purpose" name="purpose" type="text" placeholder="For example, monthly pension" />
+              <p class="help">Not part of the saved ElderEase information.</p>
+              <p class="error" data-error-for="purpose" hidden></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="section">
+          <legend>4. Documents and declaration</legend>
+          <ul class="doc-list">
+            <li>Aadhaar card (photocopy)</li>
+            <li>Ration card</li>
+            <li>Bank passbook first page</li>
+            <li>Age proof certificate</li>
+          </ul>
+
+          <div class="field">
+            <label for="documentUpload">Upload a supporting document (optional)</label>
+            <input id="documentUpload" name="documentUpload" type="file" accept="image/png,image/jpeg,application/pdf" aria-describedby="upload-help" />
+            <p class="help" id="upload-help">JPG, PNG or PDF, up to 5 MB. This sample does not upload the file anywhere.</p>
+          </div>
+
+          <div class="checkbox-field">
+            <input id="declaration" name="declaration" type="checkbox" required aria-describedby="declaration-help" />
+            <label for="declaration">
+              Declaration: I declare that the information given in this application is true and correct.
+              <span class="req" aria-hidden="true">*</span>
+            </label>
+            <p class="help" id="declaration-help">
+              This box must be read and ticked by the applicant. ElderEase will never tick it for you.
+            </p>
+            <p class="error" data-error-for="declaration" hidden></p>
+          </div>
+
+          <div class="checkbox-field">
+            <input id="consent" name="consent" type="checkbox" />
+            <label for="consent">I agree to be contacted about this application.</label>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="button button--primary">Review application</button>
+          <button type="reset" class="button button--quiet">Clear the form</button>
+          <button type="button" class="button button--quiet" id="print-button">Print this page</button>
+        </div>
+        <p class="actions__note">
+          In a real office this button would submit your form. In this demonstration it only checks the
+          answers and shows a preview — nothing is sent anywhere.
+        </p>
+      </form>
+
+      <section class="review" id="review" hidden aria-live="polite" aria-labelledby="review-title">
+        <h2 id="review-title">Please check your answers</h2>
+        <p id="review-note"></p>
+        <dl class="review__list" id="review-list"></dl>
+        <p class="review__demo">
+          Demo reference number: <strong id="review-ref"></strong>. This application was not submitted.
+        </p>
+      </section>
+
+      <section class="help-panel" aria-labelledby="help-title">
+        <h2 id="help-title">Need help filling this form?</h2>
+        <p>
+          Install the <strong>ElderEase AI</strong> Chrome extension, sign in and allow access to this
+          site. The assistant appears here, understands Kannada, English or Hindi speech, explains each
+          question and fills only the details you approve. You always press the final button yourself.
+        </p>
+        <p class="help-panel__note">
+          ElderEase is an independent accessibility tool. This sample page is part of the ElderEase
+          demonstration and is not affiliated with any government department.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Sample application · ElderEase AI demonstration · Fictional data only</p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
